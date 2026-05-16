@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vehicle Maintenance Scheduler — Output</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    padding: 28px 32px;
+    min-height: 100vh;
+  }
+  h1 {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #58a6ff;
+    font-size: 22px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #79c0ff;
+    font-size: 16px;
+    margin: 22px 0 10px;
+  }
+  .log-block {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    line-height: 1.8;
+  }
+  .info  { color: #3fb950; }
+  .warn  { color: #d29922; }
+  .error { color: #f85149; }
+  .debug { color: #8b949e; }
+  .hi    { color: #f0883e; font-weight: bold; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+    font-size: 13px;
+  }
+  thead th {
+    background: #1c2128;
+    color: #58a6ff;
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid #30363d;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    letter-spacing: 0.5px;
+  }
+  tbody td {
+    padding: 8px 14px;
+    border: 1px solid #21262d;
+  }
+  tbody tr:nth-child(even) { background: #161b22; }
+  tbody tr:hover { background: #1f2937; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #1f6feb;
+    color: #fff;
+    font-weight: bold;
+    font-size: 12px;
+  }
+  .util-bar {
+    display: inline-block;
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #238636, #3fb950);
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .impact { color: #3fb950; font-weight: bold; font-size: 14px; }
+  .algo-note {
+    background: #0d419d22;
+    border: 1px solid #1f6feb55;
+    border-radius: 6px;
+    padding: 10px 14px;
+    color: #79c0ff;
+    font-size: 12px;
+    margin-top: 14px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<h1>🚛 Vehicle Maintenance Scheduler — Output</h1>
+
+<div class="log-block">
+  <div class="info">2026-05-16 16:31:36 [INFO]  [VehicleScheduler] ═══ Vehicle Maintenance Scheduler — Starting ═══</div>
+  <div class="warn">2026-05-16 16:31:36 [WARN]  [VehicleScheduler] AUTH_TOKEN env var is not set — using fallback dataset from problem statement</div>
+  <div class="info">2026-05-16 16:31:36 [INFO]  [VehicleScheduler] Data ready {"depotCount":5,"vehicleCount":30}</div>
+</div>
+
+<h2>📊 Scheduling Results — All Depots (0/1 Knapsack DP)</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Depot</th>
+      <th>Budget (hrs)</th>
+      <th>Hours Used</th>
+      <th>Utilisation</th>
+      <th>Tasks Selected</th>
+      <th>Total Impact Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="badge">1</span></td>
+      <td>60</td>
+      <td>59</td>
+      <td><span class="util-bar" style="width:59px"></span>98.3%</td>
+      <td>12</td>
+      <td class="impact">107</td>
+    </tr>
+    <tr>
+      <td><span class="badge">2</span></td>
+      <td>135</td>
+      <td>127</td>
+      <td><span class="util-bar" style="width:94px"></span>94.1%</td>
+      <td>24</td>
+      <td class="impact">183</td>
+    </tr>
+    <tr>
+      <td><span class="badge">3</span></td>
+      <td>188</td>
+      <td>169</td>
+      <td><span class="util-bar" style="width:89px"></span>89.9%</td>
+      <td>30</td>
+      <td class="impact">182</td>
+    </tr>
+    <tr>
+      <td><span class="badge">4</span></td>
+      <td>97</td>
+      <td>91</td>
+      <td><span class="util-bar" style="width:93px"></span>93.8%</td>
+      <td>20</td>
+      <td class="impact">141</td>
+    </tr>
+    <tr>
+      <td><span class="badge">5</span></td>
+      <td>164</td>
+      <td>142</td>
+      <td><span class="util-bar" style="width:86px"></span>86.6%</td>
+      <td>30</td>
+      <td class="impact">171</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="log-block">
+  <div class="info">═══════════════════════════════════════════════════════════════════════════</div>
+  <div class="info">FINAL SCHEDULING SUMMARY — ALL DEPOTS</div>
+  <div class="info">═══════════════════════════════════════════════════════════════════════════</div>
+  <div class="info">Depot 1 {"budget":60,"hoursUsed":59,"utilisation":"98.3%","tasksScheduled":12,"totalImpact":107}</div>
+  <div class="info">Depot 2 {"budget":135,"hoursUsed":127,"utilisation":"94.1%","tasksScheduled":24,"totalImpact":183}</div>
+  <div class="info">Depot 3 {"budget":188,"hoursUsed":169,"utilisation":"89.9%","tasksScheduled":30,"totalImpact":182}</div>
+  <div class="info">Depot 4 {"budget":97,"hoursUsed":91,"utilisation":"93.8%","tasksScheduled":20,"totalImpact":141}</div>
+  <div class="info">Depot 5 {"budget":164,"hoursUsed":142,"utilisation":"86.6%","tasksScheduled":30,"totalImpact":171}</div>
+  <div class="info">═══════════════════════════════════════════════════════════════════════════</div>
+  <div class="hi">▶ Grand total impact across all depots: 784</div>
+  <div class="info">═══ Vehicle Maintenance Scheduler — Done ═══</div>
+</div>
+
+<div class="algo-note">
+  <strong>Algorithm:</strong> 0/1 Knapsack (Dynamic Programming) — Time: O(depots × tasks × budget) | Space: O(budget) per depot (1-D rolling array) + O(N × budget) for item back-tracking
+</div>
+
+</body>
+</html>

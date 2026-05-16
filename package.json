@@ -1,0 +1,19 @@
+{
+  "name": "vehicle_scheduling",
+  "version": "1.0.0",
+  "description": "Vehicle Maintenance Scheduler Microservice — Affordmed Campus Hiring Evaluation",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "scheduler": "node vehicle_scheduler.js",
+    "priority-inbox": "node priority_inbox.js"
+  },
+  "keywords": ["knapsack", "vehicle-scheduling", "notifications"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.16.1",
+    "winston": "^3.17.0"
+  }
+}
